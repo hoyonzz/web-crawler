@@ -130,10 +130,10 @@ AI가 판정하는 속성(우선순위·매칭도·적합도)과 사람이 관�
 
 ## 진행 상태
 
-- **v1 가동 완료 (2025.01 ~ 2025.12):** GitHub Actions 스케줄로 129회 무중단 실행.
+- **v1 가동 완료 (2025.01 ~ 2025.12):** GitHub Actions 스케줄로 102회 자동 실행.
   3개 플랫폼 수집 → 2단계 필터 → LLM 판정 → Notion 적재의 전체 사슬 검증
 
-<img width="1429" height="969" alt="GitHub Actions 129회 무중단 실행 이력" src="https://github.com/user-attachments/assets/b8a24c39-cb51-4b87-a88d-5d6d2f6b40ba" />
+<img width="1429" height="969" alt="GitHub Actions 102회 무중단 실행 이력" src="https://github.com/user-attachments/assets/b8a24c39-cb51-4b87-a88d-5d6d2f6b40ba" />
 
 - **1단계 고도화 완료 (2026-07):** 크롤러 전수 재검증·점핏 교체, 조건부 제외 룰, Pydantic 구조화 판정 + 룰 파서 + 격리 설계, LLM 이원화, Docker 재현성(의존성 핀), 3개 플랫폼 949건 백필
 - **현재:** 일일 운영 중 (Gemini 모드) — 잡코리아·점핏은 GHA 자동 수집, 원티드는 로컬 실행으로 보완
