@@ -28,9 +28,8 @@ MY_PROFILE = """
 - Collaboration: Git, GitHub
 
 [Track A: Backend & Data Pipeline Focus]
-- 핵심 역량: Asyncio/WebSocket 기반 실시간 비동기 처리, RDBMS 마이그레이션(ACID 보장), 데이터 무결성 방어
-- 파이프라인: Selenium 크롤링, 서버리스(GitHub Actions) ETL 자동화, 이종 시스템 스키마 매핑
-- 아키텍처: Monolithic → MSA 데이터 레이크 전환 설계
+- 핵심 역량: FastAPI·Celery 비동기 처리, 트랜잭션과 중복 처리 방지
+- 파이프라인: Selenium 크롤링, GitHub Actions 자동 실행, 외부 API 연동
 
 [Track B: AI Service & LLM Pipeline Focus]
 - 핵심 역량: LLM(Gemini/OpenAI) 기반 파이프라인 자동화, Agentic Workflow 설계
@@ -154,8 +153,9 @@ def wait_for_retry(retry_state):
             delay = float(m.group(1)) + 2
             return min(delay, 90)
         
-    return _fallback_wait
-# Tenacity 데코레이터: 최대 4번 시도, 재시도 간격은 4초->8초->10초로 증가
+    return _fallback_wait(retry_state)
+
+# 최대 4번 시도. 응답에 대기 시간이 있으면 그만큼, 없으면 5초부터 늘려 가며(상한 60초) 대기
 @retry(
         stop=stop_after_attempt(4),
         wait=wait_for_retry,
