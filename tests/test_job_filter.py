@@ -164,13 +164,12 @@ class TestKeywordStats:
         """통계 정보 반환"""
         stats = filter_engine.get_keyword_stats()
         
-        assert 'core_skills' in stats
-        assert 'general_backend' in stats
-        assert 'growth_potential' in stats
-        assert 'devops_infra' in stats
-        assert 'exclude_count' in stats
-        assert 'max_score' in stats
-        
-        # 각 그룹의 키워드 개수 확인
-        assert stats['core_skills']['count'] > 0
-        assert stats['max_score'] > 0
+        # config/job_filter_config.yaml의 그룹 이름과 같아야 한다
+        assert 'core_mastery' in stats
+        assert 'growth_and_bonus' in stats
+        assert 'base_tools' in stats
+        assert 'exclude_absolute_count' in stats
+        assert 'threshold' in stats
+
+        assert stats['core_mastery']['count'] > 0
+        assert stats['threshold'] > 0
